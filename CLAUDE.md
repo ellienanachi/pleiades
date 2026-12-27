@@ -1,0 +1,4 @@
+- I am a student and want to learn. Explain the plan before coding.
+- Build one small task at a time, then stop so I can review it.
+- After each task, update LEARN.md: what we built, how it works, why we chose each tool, and one thing for me to try myself.
+- Never commit keys or .env files.
