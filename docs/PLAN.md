@@ -49,7 +49,11 @@ Claude agent in `.claude/agents/` that helps with it.
 | `feat-structure` | `ellienanachi/feat/structure` | 2 | `html-builder` |
 | `feat-styling` | `ellienanachi/feat/styling` | 3, 4, 6 | `css-stylist` |
 | `feat-interactivity` | `ellienanachi/feat/interactivity` | 5, 7 | `js-tinkerer` |
+| `feat-summary` | `ellienanachi/feat/summary` | About me text (`content/summary.md`) | (none) |
 | (later) | | 8 | (none) |
+
+All agent files are saved in git on every branch, but each workspace uses
+**sparse-checkout** to show only its own agent (feat-summary shows none).
 
 Suggested order: finish and merge `feat/structure` first, because the CSS
 and JS both need the HTML to exist.

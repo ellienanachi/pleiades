@@ -65,3 +65,66 @@ on GitHub after it's pushed and compare the raw text with how it renders.
 Open `.claude/agents/css-stylist.md` and add one rule of your own (for
 example, a favorite accent color). Then run `git worktree list` in a terminal
 and find which folder each branch lives in.
+
+---
+
+## Step 1c: Summary workspace and one agent per workspace
+
+### What we built
+- A new `feat-summary` workspace with `content/summary.md`, where your
+  About me text lives in Markdown.
+- Each feature workspace now shows **only its own agent**:
+  structure → `html-builder`, styling → `css-stylist`,
+  interactivity → `js-tinkerer`. Summary shows none.
+
+### How it works
+- **Sparse-checkout** tells git: "keep tracking every file, but only put
+  some of them in *this* folder." Each workspace has its own pattern list:
+  ```
+  /*                               ← show everything...
+  !/.claude/agents/*               ← ...except all agents...
+  /.claude/agents/css-stylist.md   ← ...but bring back this one
+  ```
+  `!` means "exclude", and later lines override earlier ones.
+- The hidden agents aren't deleted. They're still in every branch, just not
+  in that workspace's folder. `git ls-files -t` marks hidden files with `S`.
+
+### Why these tools
+- **Sparse-checkout instead of deleting files:** if each branch deleted the
+  other agents, merging all three branches would delete *every* agent.
+  Hiding is per-folder and never changes what's saved in git.
+- **Summary as Markdown:** it's easier to write and edit than HTML. Later
+  we'll have the page load `summary.md` with JavaScript. That works on
+  GitHub Pages or a small local server, but not when you double-click
+  `index.html`, because browsers block pages opened as files from reading
+  other files.
+
+### Try it yourself
+Fill in `content/summary.md` with your real About me. Then, in the
+`feat-styling` folder, run `git sparse-checkout list` to see that
+workspace's pattern list.
+
+---
+
+## Step 1d: An agent for the summary workspace
+
+### What we built
+`.claude/agents/summary-writer.md`: a writing helper for `content/summary.md`.
+Now every workspace has its own agent.
+
+### How it works
+Like the other agents, it's a Markdown file with frontmatter (`name`,
+`description`, `tools`) plus rules. Its rules keep it to the summary file
+only, and tell it to ask about you instead of making things up.
+We also added one line to this workspace's sparse-checkout list so the new
+file shows up here.
+
+### Why these tools
+- **A writing agent, not a coding one:** the summary is words, so its rules
+  are about voice, length, and privacy instead of code.
+- **"Ask, don't invent":** an About me should sound like you, so the agent
+  asks questions instead of writing a fake bio.
+
+### Try it yourself
+Ask the `summary-writer` agent to interview you with three questions, then
+write your About me from your answers.
