@@ -30,7 +30,7 @@ artwork; use my own colors and art.
 Each step is small. Stop after each one, review, and update `LEARN.md`.
 
 - [x] **1. Planning docs:** README, this plan, LEARN.md
-- [ ] **2. Page skeleton:** `index.html` with every section as plain, unstyled HTML
+- [x] **2. Page skeleton:** `index.html` with every section as plain, unstyled HTML
 - [ ] **3. Profile header:** avatar, name, level, status; set up the dark theme in CSS
 - [ ] **4. Showcase and recent activity:** cards and layout (Flexbox / Grid)
 - [ ] **5. Achievements:** locked vs unlocked styles; data kept in a JavaScript list

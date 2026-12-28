@@ -65,3 +65,44 @@ on GitHub after it's pushed and compare the raw text with how it renders.
 Open `.claude/agents/css-stylist.md` and add one rule of your own (for
 example, a favorite accent color). Then run `git worktree list` in a terminal
 and find which folder each branch lives in.
+
+---
+
+## Step 2: Page skeleton
+
+### What we built
+`index.html`: every profile section as plain HTML with no styling yet.
+Placeholders in `[square brackets]` are for you to fill in.
+
+### How it works
+- `<!doctype html>` tells the browser this is modern HTML. `<head>` holds
+  information *about* the page (title, character set, viewport for phones).
+  `<body>` holds what you actually see.
+- **Semantic tags** describe what each part *is*:
+  - `<header>`: the profile header
+  - `<main>`: the main content, with one `<section>` per profile part
+  - `<article>`: a self-contained item (the showcase project)
+  - `<ul>` / `<li>`: lists (activity, achievements, badges, links)
+  - `<nav>` inside `<footer>`: your links
+- **Headings** go in order: one `<h1>` (your name), an `<h2>` for each
+  section, and an `<h3>` for each item inside a section.
+- **Classes** like `achievement locked` are labels for later. The CSS will
+  make `.locked` look greyed-out, and the JavaScript can switch an
+  achievement from `locked` to `unlocked`. One element can have several
+  classes, separated by spaces.
+- `aria-labelledby` and `alt` help screen readers. They connect each
+  section to its heading and describe each image.
+
+### Why these tools
+- **Semantic HTML instead of `<div>` everywhere:** it's easier to read,
+  better for accessibility and search engines, and gives the CSS clear
+  things to target.
+- **Structure first, style later:** if the content and order make sense
+  unstyled, the design is built on solid ground.
+
+### Try it yourself
+1. Double-click `index.html` to open it in your browser. It will look
+   plain, and that's expected.
+2. Replace every `[placeholder]` with your real info.
+3. Add a fifth achievement yourself: copy one `<li class="achievement locked">`
+   block, change the text, and update the "2 of 4 unlocked" count.

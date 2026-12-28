@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[Your Name]: Player Profile</title>
+  <!-- Step 3: the stylesheet (style.css) will be linked here. -->
+</head>
+<body>
+
+  <!-- ===== PROFILE HEADER: avatar, name, level, status ===== -->
+  <header class="profile-header">
+    <img class="avatar" src="images/avatar.png" alt="[Your Name]'s avatar" width="128" height="128">
+    <div class="profile-identity">
+      <h1 class="player-name">[Your Name]</h1>
+      <p class="player-tagline">[A short tagline, e.g. "Student. Builder. Stargazer."]</p>
+      <p class="player-status">Currently playing: <strong>[What you're learning now]</strong></p>
+    </div>
+    <div class="player-level" aria-label="Level [0]">
+      <span class="level-label">Level</span>
+      <span class="level-number">[0]</span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== SUMMARY: short about me ===== -->
+    <section class="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">About me</h2>
+      <p>[Two or three sentences about you: who you are, what you like to make, what you're learning.]</p>
+    </section>
+
+    <!-- ===== SHOWCASE: favorite project, shown big ===== -->
+    <section class="showcase" aria-labelledby="showcase-title">
+      <h2 id="showcase-title">Showcase</h2>
+      <article class="showcase-item">
+        <img src="images/showcase.png" alt="Screenshot of [Project Name]">
+        <h3>[Project Name]</h3>
+        <p>[What it is, what you built it with, and what you're proud of.]</p>
+        <a href="#">View project</a>
+      </article>
+    </section>
+
+    <!-- ===== RECENT ACTIVITY: recent projects and things learned ===== -->
+    <section class="recent-activity" aria-labelledby="activity-title">
+      <h2 id="activity-title">Recent activity</h2>
+      <ul class="activity-list">
+        <li class="activity-item">
+          <h3>pleiades portfolio</h3>
+          <p class="activity-hours">[0] hrs on record</p>
+          <p>Building this page with HTML, CSS, and JavaScript.</p>
+        </li>
+        <li class="activity-item">
+          <h3>[Another project or thing you learned]</h3>
+          <p class="activity-hours">[0] hrs on record</p>
+          <p>[One line about it.]</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== ACHIEVEMENTS: unlocked milestones + locked goals ===== -->
+    <section class="achievements" aria-labelledby="achievements-title">
+      <h2 id="achievements-title">Achievements</h2>
+      <p class="achievements-progress">2 of 4 unlocked</p>
+      <ul class="achievement-list">
+        <li class="achievement unlocked">
+          <h3>First Commit</h3>
+          <p>Saved my first work with Git.</p>
+        </li>
+        <li class="achievement unlocked">
+          <h3>Mission Plan</h3>
+          <p>Wrote a plan before writing code.</p>
+        </li>
+        <li class="achievement locked">
+          <h3>Hello, World Wide Web</h3>
+          <p>Put this portfolio online.</p>
+        </li>
+        <li class="achievement locked">
+          <h3>[Your own goal]</h3>
+          <p>[Something you want to learn or build next.]</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== BADGES: skills and tools ===== -->
+    <section class="badges" aria-labelledby="badges-title">
+      <h2 id="badges-title">Badges</h2>
+      <ul class="badge-list">
+        <li class="badge">HTML</li>
+        <li class="badge">CSS</li>
+        <li class="badge">JavaScript</li>
+        <li class="badge">Git</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- ===== FRIENDS: links to my other places online ===== -->
+  <footer class="friends">
+    <h2>Friends</h2>
+    <nav aria-label="My links">
+      <ul class="friend-list">
+        <li><a href="https://github.com/[your-username]">GitHub</a></li>
+        <li><a href="#">[Another link]</a></li>
+      </ul>
+    </nav>
+  </footer>
+
+  <!-- Step 5: the JavaScript file (script.js) will be loaded here. -->
+</body>
+</html>
