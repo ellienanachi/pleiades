@@ -65,3 +65,37 @@ on GitHub after it's pushed and compare the raw text with how it renders.
 Open `.claude/agents/css-stylist.md` and add one rule of your own (for
 example, a favorite accent color). Then run `git worktree list` in a terminal
 and find which folder each branch lives in.
+
+---
+
+## Side task: Study notes in Obsidian
+
+### What we built
+- A `docs-study-guide` workspace with a `notes/` folder of study notes
+  (start with `pleiades - Start here`).
+- The `notes/` folder shows up in my Obsidian vault as a folder called
+  `pleiades`, the same way `boop` does.
+
+### How it works
+An Obsidian vault is just a folder of Markdown files. Inside it is a
+**junction**: a Windows folder that points to another folder, like a second
+door into the same room. So there's only one set of notes:
+- Edit a note in Obsidian, and `git diff` shows the change here.
+- Edit a note here, and Obsidian shows it there.
+
+Be careful:
+- Deleting a note through either door deletes the real file.
+- The junction points to this workspace. If the workspace is removed, the
+  link breaks. It also only exists on this computer, not in the repo.
+
+### Why these tools
+- **Obsidian:** turns `[[links]]` into clickable links and a graph view.
+- **A junction, not a copy:** two copies would slowly drift apart.
+- **A junction, not a symbolic link:** symbolic links on Windows usually need
+  administrator rights. Junctions don't.
+
+### Try it yourself
+1. In Obsidian, open `pleiades - HTML structure` and add one sentence in
+   your own words.
+2. In this workspace, run `git diff notes/` and find your sentence.
+3. Open the graph view and search `pleiades`. Which note has the most links?
